@@ -484,6 +484,24 @@
         }
       }
     },
+    "Mark as Incomplete" : {
+      "comment" : "A button that moves a completed task back to the task list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark as Incomplete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完了に戻す"
+          }
+        }
+      }
+    },
     "Memo" : {
       "comment" : "A label displayed above the memo field.",
       "extractionState" : "manual",
@@ -952,6 +970,24 @@
         }
       }
     },
+    "Task Details" : {
+      "comment" : "The title of the read-only task detail screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task Details"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タスクの詳細"
+          }
+        }
+      }
+    },
     "Title" : {
       "comment" : "The label of the task title parameter of the Add Task shortcut.",
       "extractionState" : "manual",
@@ -1003,6 +1039,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不明"
+          }
+        }
+      }
+    },
+    "View Details" : {
+      "comment" : "A button that opens the detail screen of a completed task.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Details"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細を見る"
           }
         }
       }

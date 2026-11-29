@@ -18,6 +18,30 @@ struct CompletedTaskList: View {
 
     @State var tasks: [Task] = []
     @State var isLoadingTasks = true
+    @State var actionTaskID: String?
+    @State var editingTaskID: String?
+
+    private func isShowingActions(for task: Task) -> Binding<Bool> {
+        Binding(
+            get: { self.actionTaskID == task.id },
+            set: { isShowing in
+                if !isShowing {
+                    self.actionTaskID = nil
+                }
+            }
+        )
+    }
+
+    private var isEditing: Binding<Bool> {
+        Binding(
+            get: { self.editingTaskID != nil },
+            set: { isShowing in
+                if !isShowing {
+                    self.editingTaskID = nil
+                }
+            }
+        )
+    }
 
     private var groupedTasks: [MonthGroup] {
         var tasksByMonth: [DateComponents: [Task]] = [:]
@@ -69,7 +93,20 @@ struct CompletedTaskList: View {
                                 TaskRow(task: task)
                                     .contentShape(Rectangle())
                                     .onTapGesture {
-                                        task.toggleDone()
+                                        self.actionTaskID = task.id
+                                    }
+                                    .confirmationDialog(
+                                        task.title,
+                                        isPresented: self.isShowingActions(for: task),
+                                        titleVisibility: .visible
+                                    ) {
+                                        Button(.viewDetails) {
+                                            self.editingTaskID = task.id
+                                        }
+                                        Button(.markAsIncomplete) {
+                                            task.toggleDone()
+                                        }
+                                        Button(.cancel, role: .cancel) {}
                                     }
                             }
                             .onDelete { offsets in
@@ -95,6 +132,13 @@ struct CompletedTaskList: View {
                         .sorted { ($0.completedAt?.wrappedValue ?? .distantPast) > ($1.completedAt?.wrappedValue ?? .distantPast) }
                     self.isLoadingTasks = false
                 }
+        }
+        .sheet(isPresented: self.isEditing) {
+            if let id = self.editingTaskID, let task = self.tasks.first(where: { $0.id == id }) {
+                TaskEditView(task: task, isReadOnly: true)
+            } else {
+                ProgressView()
+            }
         }
     }
 
