@@ -6,6 +6,7 @@ struct TaskEditView: View {
     @ObservedObject var task: Task
     @State private var original: Task.EditableContent
     @State private var showingCloseConfirmation = false
+    @State private var isDeleting = false
 
     init(task: Task) {
         self.task = task
@@ -91,6 +92,16 @@ struct TaskEditView: View {
                                 Text(.copyTitle)
                                 Image(systemName: "doc.on.doc")
                             }
+                            Button(
+                                role: .destructive,
+                                action: {
+                                    self.isDeleting = true
+                                    self.presentationMode.wrappedValue.dismiss()
+                                }
+                            ) {
+                                Text(.delete)
+                                Image(systemName: "trash")
+                            }
                         } label: {
                             Image(systemName: "ellipsis")
                                 .frame(width: 40, height: 40)
@@ -113,7 +124,10 @@ struct TaskEditView: View {
                     }
                 }
         }.onDisappear {
-            if task.editableContent != original {
+            // Delete after the sheet closes, since the presenting list replaces the sheet content once the task is gone
+            if isDeleting {
+                Task.destroy(task: task)
+            } else if task.editableContent != original {
                 task.save()
             }
         }
