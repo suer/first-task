@@ -84,6 +84,22 @@ struct TaskEditView: View {
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
+                        Menu {
+                            Button(action: {
+                                UIPasteboard.general.string = self.task.title
+                            }) {
+                                Text(.copyTitle)
+                                Image(systemName: "doc.on.doc")
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis")
+                                .frame(width: 40, height: 40)
+                                .imageScale(.large)
+                                .clipShape(Circle())
+                        }
+                        .accessibilityLabel(Text(.more))
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
                         Button(action: {
                             self.presentationMode.wrappedValue.dismiss()
                         }) {
