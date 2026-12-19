@@ -52,6 +52,7 @@ struct TaskEditView: View {
                     }
                 }
             }.navigationTitle(.editTask)
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {
                         Button(action: {
