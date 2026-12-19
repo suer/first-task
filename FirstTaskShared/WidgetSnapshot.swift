@@ -45,7 +45,10 @@ enum WidgetListKind: Hashable, Sendable {
 
     init?(url: URL) {
         guard url.scheme == Self.urlScheme, url.host == Self.urlHost else { return nil }
-        let components = url.pathComponents.filter { $0 != "/" }
+        // iOS 18's pathComponents decodes "%2F" before splitting, so split the encoded path instead.
+        let components = url.path(percentEncoded: true)
+            .split(separator: "/")
+            .map { $0.removingPercentEncoding ?? String($0) }
         switch components.count {
         case 1 where components[0] == "inbox": self = .inbox
         case 1 where components[0] == "today": self = .today
