@@ -8,7 +8,7 @@ class CreateTodayTag {
             .collection(path: .tags)
             .whereField("kind", isEqualTo: "today")
             .getDocuments(completion: { snapshot, err in
-                if err == nil && snapshot!.isEmpty {
+                if err == nil, let snapshot = snapshot, snapshot.isEmpty {
                     _ = Tag.create(name: "Today", kind: "today")
                 }
             })

@@ -21,12 +21,14 @@ extension Date {
         var components = DateComponents()
         components.day = 1
         components.second = -1
-        return calendar.date(byAdding: components, to: startOfDay(with: calendar))!
+        let start = startOfDay(with: calendar)
+        return calendar.date(byAdding: components, to: start) ?? start.addingTimeInterval(24 * 60 * 60 - 1)
     }
 
     func startOfNextDay(with calendar: Calendar) -> Date {
         var components = DateComponents()
         components.day = 1
-        return calendar.date(byAdding: components, to: startOfDay(with: calendar))!
+        let start = startOfDay(with: calendar)
+        return calendar.date(byAdding: components, to: start) ?? start.addingTimeInterval(24 * 60 * 60)
     }
 }

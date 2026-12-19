@@ -134,8 +134,8 @@ struct TaskList: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 HStack {
                     searchButton
-                    if self.project != nil {
-                        projectButton
+                    if let project = self.project {
+                        projectButton(for: project)
                     }
                 }
             }
@@ -207,7 +207,7 @@ struct TaskList: View {
         }
     }
 
-    private var projectButton: some View {
+    private func projectButton(for project: Project) -> some View {
         Button(action: {
             self.showingProjectActionSheet = true
         }) {
@@ -218,7 +218,7 @@ struct TaskList: View {
         }
         .accessibilityLabel(Text(.more))
         .sheet(isPresented: self.$showingProjectEditModal) {
-            ProjectEditView(project: self.project!)
+            ProjectEditView(project: project)
                 .onDisappear {
                     self.navigationBarTitle = self.project?.title ?? self.navigationBarTitle
                 }
@@ -235,7 +235,7 @@ struct TaskList: View {
             }
             Button(.delete, role: .destructive) {
                 self.presentation.wrappedValue.dismiss()
-                Project.destroy(project: self.project!)
+                Project.destroy(project: project)
             }
         }
         .confirmationDialog(
@@ -245,7 +245,7 @@ struct TaskList: View {
         ) {
             Button(.complete, role: .destructive) {
                 self.presentation.wrappedValue.dismiss()
-                self.project!.toggleDone()
+                project.toggleDone()
             }
             Button(.cancel) {
                 // Do nothing

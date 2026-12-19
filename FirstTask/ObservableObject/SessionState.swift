@@ -5,7 +5,7 @@ import GoogleSignIn
 class SessionState: ObservableObject {
     @Published var isSignedIn: Bool
     @Published var photoURL: String
-    private var handle: AuthStateDidChangeListenerHandle!
+    private var handle: AuthStateDidChangeListenerHandle?
 
     init() {
         let auth = Auth.safeAuth()
@@ -54,6 +54,8 @@ class SessionState: ObservableObject {
     }
 
     deinit {
-        Auth.auth().removeStateDidChangeListener(handle)
+        if let handle = handle {
+            Auth.auth().removeStateDidChangeListener(handle)
+        }
     }
 }

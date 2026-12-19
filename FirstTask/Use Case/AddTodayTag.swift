@@ -14,20 +14,19 @@ class AddTodayTag {
         tagsCollection
             .whereField("kind", isEqualTo: "today")
             .getDocuments(completion: { snapshot, err in
-                guard err == nil else { return }
-                guard !snapshot!.isEmpty else { return }
+                guard err == nil, let document = snapshot?.documents.first else { return }
 
-                let todayTag = try? Tag(snapshot: snapshot!.documents[0])
+                let todayTag = try? Tag(snapshot: document)
                 if let todayTag = todayTag {
                     let todayTagId = todayTag.id
                     tasksCollection
                         .whereField("startDate", isGreaterThanOrEqualTo: today.startOfDay)
                         .whereField("startDate", isLessThanOrEqualTo: today.endOfDay)
                         .getDocuments(completion: { snapshot, err in
-                            guard err == nil else { return }
+                            guard err == nil, let snapshot = snapshot else { return }
 
                             let batch = Firestore.firestore().batch()
-                            for s in snapshot!.documents {
+                            for s in snapshot.documents {
                                 let task = try? Task(snapshot: s)
                                 if let task = task {
                                     if !task.tagIds.contains(todayTagId) {
