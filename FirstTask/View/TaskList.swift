@@ -124,8 +124,6 @@ struct TaskList: View {
                     }
                     self.showingProjectMoveModal = false
                 }
-                .padding()
-                .frame(height: 360)
             }
         }
         .navigationTitle(self.navigationBarTitle)
