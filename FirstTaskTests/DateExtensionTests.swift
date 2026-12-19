@@ -5,17 +5,17 @@ import Testing
 
 struct DateExtensionTests {
 
-    func setupTestDate() -> (Calendar, Date) {
+    func setupTestDate() throws -> (Calendar, Date) {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
         let components = DateComponents(year: 2023, month: 1, day: 1, hour: 12, minute: 30, second: 45)
-        let date = calendar.date(from: components)!
+        let date = try #require(calendar.date(from: components))
         return (calendar, date)
     }
 
     @Test
-    func testStartOfDay() {
-        let (calendar, date) = setupTestDate()
+    func testStartOfDay() throws {
+        let (calendar, date) = try setupTestDate()
         let startOfDay = date.startOfDay(with: calendar)
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: startOfDay)
         #expect(components.year == 2023)
@@ -27,8 +27,8 @@ struct DateExtensionTests {
     }
 
     @Test
-    func testEndOfDay() {
-        let (calendar, date) = setupTestDate()
+    func testEndOfDay() throws {
+        let (calendar, date) = try setupTestDate()
         let endOfDay = date.endOfDay(with: calendar)
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: endOfDay)
         #expect(components.year == 2023)
@@ -40,8 +40,8 @@ struct DateExtensionTests {
     }
 
     @Test
-    func testStartOfNextDay() {
-        let (calendar, date) = setupTestDate()
+    func testStartOfNextDay() throws {
+        let (calendar, date) = try setupTestDate()
         let startOfNextDay = date.startOfNextDay(with: calendar)
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: startOfNextDay)
         #expect(components.year == 2023)
