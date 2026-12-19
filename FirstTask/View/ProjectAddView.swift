@@ -8,6 +8,7 @@ struct ProjectAddView: View {
         NavigationStack {
             ProjectFormView(project: project)
                 .navigationTitle(.newProject)
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {
                         cancelButton
