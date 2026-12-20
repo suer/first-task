@@ -4,11 +4,11 @@ import SwiftUI
 struct ProjectSelectView: View {
     @Environment(\.presentationMode) var presentation
     @State var projects: [Project] = []
-    var project: Project?
+    var projectId: String
     var action: (Project?) -> Void
 
-    init(project: Project?, action: @escaping (Project?) -> Void) {
-        self.project = project
+    init(projectId: String, action: @escaping (Project?) -> Void) {
+        self.projectId = projectId
         self.action = action
     }
 
@@ -16,7 +16,7 @@ struct ProjectSelectView: View {
         NavigationStack {
             List {
                 HStack {
-                    Image(systemName: self.project == nil ? "checkmark.circle.fill" : "circle")
+                    Image(systemName: self.projectId.isEmpty ? "checkmark.circle.fill" : "circle")
                     Text(.noProject)
                     Spacer()
                 }
@@ -27,7 +27,7 @@ struct ProjectSelectView: View {
                 }
                 ForEach(self.projects) { project in
                     HStack {
-                        Image(systemName: self.project == project ? "checkmark.circle.fill" : "circle")
+                        Image(systemName: self.projectId == project.id ? "checkmark.circle.fill" : "circle")
                         Text(project.title)
                         Spacer()
                     }
@@ -76,8 +76,6 @@ struct ProjectSelectView: View {
 
 struct ProjectSelectView_Previews: PreviewProvider {
     static var previews: some View {
-        let project = Project()
-        project.title = "ピクニックの準備をする"
-        return ProjectSelectView(project: project) { _ in }
+        ProjectSelectView(projectId: "") { _ in }
     }
 }

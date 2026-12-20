@@ -117,7 +117,7 @@ struct TaskList: View {
             }
 
             BottomSheetModal(isShown: self.$showingProjectMoveModal) {
-                ProjectSelectView(project: self.project) { project in
+                ProjectSelectView(projectId: self.project?.id ?? "") { project in
                     self.movingTask.map { task in
                         task.projectId = project?.id ?? ""
                         task.save()
