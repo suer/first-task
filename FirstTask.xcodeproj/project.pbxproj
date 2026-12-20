@@ -28,6 +28,7 @@
 		19DEE5A12543C7E00079459E /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 19DEE5A02543C7E00079459E /* Settings.bundle */; };
 		19E6F1A32502FB78004561C8 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E6F1A22502FB78004561C8 /* SearchView.swift */; };
 		19F265C0253E60E70075D89F /* UIApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F265BF253E60E70075D89F /* UIApplication.swift */; };
+		19D7A1022EF6000100AB12CD /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D7A1012EF6000100AB12CD /* TaskDetailView.swift */; };
 		19F5BA6824E5521A002B02CF /* TaskEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F5BA6724E5521A002B02CF /* TaskEditView.swift */; };
 		19F8F4BA24F218CC00F352EA /* SettingMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F8F4B924F218CC00F352EA /* SettingMenuView.swift */; };
 		19F8F4BC24F2216900F352EA /* TagView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F8F4BB24F2216900F352EA /* TagView.swift */; };
@@ -155,6 +156,7 @@
 		19DEE5A02543C7E00079459E /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		19E6F1A22502FB78004561C8 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		19F265BF253E60E70075D89F /* UIApplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIApplication.swift; sourceTree = "<group>"; };
+		19D7A1012EF6000100AB12CD /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
 		19F5BA6724E5521A002B02CF /* TaskEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditView.swift; sourceTree = "<group>"; };
 		19F8F4B924F218CC00F352EA /* SettingMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingMenuView.swift; sourceTree = "<group>"; };
 		19F8F4BB24F2216900F352EA /* TagView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagView.swift; sourceTree = "<group>"; };
@@ -300,6 +302,7 @@
 				19578B6724FB065C0041B165 /* TagBubble.swift */,
 				8021776D24EFEFC50076A24C /* TagList.swift */,
 				19F8F4BB24F2216900F352EA /* TagView.swift */,
+				19D7A1012EF6000100AB12CD /* TaskDetailView.swift */,
 				19F5BA6724E5521A002B02CF /* TaskEditView.swift */,
 				804467C624DF98DF00011164 /* TaskList.swift */,
 				805BAEF42E62E10E001D46D3 /* TaskListType.swift */,
@@ -845,6 +848,7 @@
 				8044679B24DF97CC00011164 /* ContentView.swift in Sources */,
 				802C2F24259C63E700389927 /* Tag.swift in Sources */,
 				19D1298A256A45B400BB7732 /* SessionState.swift in Sources */,
+				19D7A1022EF6000100AB12CD /* TaskDetailView.swift in Sources */,
 				19F5BA6824E5521A002B02CF /* TaskEditView.swift in Sources */,
 				802C2F1F259C62CF00389927 /* Task.swift in Sources */,
 				804467D224DFD80A00011164 /* BottomSheetModal.swift in Sources */,

@@ -18,6 +18,7 @@ struct CompletedTaskList: View {
 
     @State var tasks: [Task] = []
     @State var isLoadingTasks = true
+    @State private var selectedTask: Task?
 
     private var groupedTasks: [MonthGroup] {
         var tasksByMonth: [DateComponents: [Task]] = [:]
@@ -69,7 +70,7 @@ struct CompletedTaskList: View {
                                 TaskRow(task: task)
                                     .contentShape(Rectangle())
                                     .onTapGesture {
-                                        task.toggleDone()
+                                        self.selectedTask = task
                                     }
                             }
                             .onDelete { offsets in
@@ -82,6 +83,9 @@ struct CompletedTaskList: View {
         }
         .navigationTitle(.completedTasks)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: self.$selectedTask) { task in
+            TaskDetailView(task: task)
+        }
         .onAppear {
             let user = User(id: Auth.auth().currentUser?.uid ?? "NotFound")
             user
