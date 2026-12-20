@@ -7,6 +7,8 @@ struct TaskEditView: View {
     @State private var original: Task.EditableContent
     @State private var showingCloseConfirmation = false
     @State private var isDeleting = false
+    @State private var showingProjectMoveModal = false
+    @State private var destinationProjectId: String?
 
     init(task: Task) {
         self.task = task
@@ -87,6 +89,12 @@ struct TaskEditView: View {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu {
                             Button(action: {
+                                self.showingProjectMoveModal = true
+                            }) {
+                                Text(.move)
+                                Image(systemName: "arrow.turn.up.right")
+                            }
+                            Button(action: {
                                 UIPasteboard.general.string = self.task.title
                             }) {
                                 Text(.copyTitle)
@@ -123,10 +131,31 @@ struct TaskEditView: View {
                         .accessibilityLabel(Text(.save))
                     }
                 }
-        }.onDisappear {
-            // Delete after the sheet closes, since the presenting list replaces the sheet content once the task is gone
+        }
+        .sheet(
+            isPresented: self.$showingProjectMoveModal,
+            onDismiss: {
+                if self.destinationProjectId != nil {
+                    self.presentationMode.wrappedValue.dismiss()
+                }
+            }
+        ) {
+            ProjectSelectView(projectId: self.task.projectId) { project in
+                let projectId = project?.id ?? ""
+                if projectId != self.task.projectId {
+                    self.destinationProjectId = projectId
+                }
+            }
+            .presentationDetents([.medium])
+            .presentationDragIndicator(.visible)
+        }
+        .onDisappear {
+            // Delete or move after the sheet closes, since the presenting list replaces the sheet content once the task is gone
             if isDeleting {
                 Task.destroy(task: task)
+            } else if let destinationProjectId {
+                task.projectId = destinationProjectId
+                task.save()
             } else if task.editableContent != original {
                 task.save()
             }
