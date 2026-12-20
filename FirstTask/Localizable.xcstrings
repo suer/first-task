@@ -951,6 +951,24 @@
         }
       }
     },
+    "Task Details" : {
+      "comment" : "The title of a screen that shows a completed task.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task Details"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タスクの詳細"
+          }
+        }
+      }
+    },
     "Tasks you complete will appear here" : {
       "comment" : "A description shown when there are no completed tasks.",
       "extractionState" : "manual",
