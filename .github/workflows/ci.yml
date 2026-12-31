@@ -253,7 +253,7 @@ jobs:
       - name: Check disabled widget services
         if: always()
         run: |
-          if ! xcrun simctl spawn "$DEVICE_ID" launchctl print-disabled system | grep -q '"com.apple.chronod" => disabled'; then
+          if ! grep -q '"com.apple.chronod" => disabled' <<<"$(xcrun simctl spawn "$DEVICE_ID" launchctl print-disabled system)"; then
             echo "::warning::The simulator did not honour the launchd overrides for the widget services"
           fi
         env:
